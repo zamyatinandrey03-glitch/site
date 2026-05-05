@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  background: black;
+  margin: 0;
+  overflow: hidden;
+}
+
+.text {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+}
+</style>
+</head>
+<body>
+<img src="https://drive.google.com/file/d/1ijNVjG4u7-7jdE6jkcKAICph6fRtkuIc/view?usp=sharing">
+
+<style>
+.photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+</style>
+
+<script>
+const elements = [];
+
+for (let i = 0; i < 100; i++) {
+  let el = document.createElement("div");
+  el.className = "text";
+  el.innerText =   "love you ❤️";
+
+  document.body.appendChild(el);
+
+  elements.push({
+    el: el,
+    t: i/2,
+    speed: 0.004
+  });
+}
+
+function animate() {
+  elements.forEach(obj => {
+    obj.t += obj.speed;
+
+    let x = 16 * Math.pow(Math.sin(obj.t), 3) - 1.5;
+    let y = 13 * Math.cos(obj.t)
+          - 5 * Math.cos(2*obj.t)
+          - 2 * Math.cos(3*obj.t)
+          - Math.cos(4*obj.t) + 3
+          ;
+
+    let scale = 20;
+    let centerX = window.innerWidth / 2;
+    let centerY = window.innerHeight / 2;
+
+    obj.el.style.left = centerX + x * scale + "px";
+    obj.el.style.top  = centerY - y * scale + "px";
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
